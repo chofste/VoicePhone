@@ -6,7 +6,7 @@ IDLE        nothing happening; a trigger starts an outbound call
 RINGING     a call is incoming; announce caller, listen for her decision
 IN_CALL     a call is connected; "auflegen" ends it
 
-Run with:   python -m oma_telefon.app
+Run with:   python -m voicephone.app
 On a dev machine (no FRITZ!Box / audio), it still starts: press ENTER to
 simulate a trigger, or type a RING line to simulate an incoming call, e.g.
     ring 04930111111
@@ -81,7 +81,7 @@ class OmaTelefon:
                      sample_rate=self.cfg["stt"].get("sample_rate", 16000)).start()
 
         self.tts.say(self.msg.get("ready"))
-        log.info("Oma-Telefon started. State=%s", self.state)
+        log.info("VoicePhone started. State=%s", self.state)
 
     # ---- incoming calls ------------------------------------------------
     def _on_call_event(self, ev: CallEvent) -> None:

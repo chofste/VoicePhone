@@ -9,7 +9,7 @@ from typing import Any
 import yaml
 
 DEFAULTS: dict[str, Any] = {
-    "language": "de",  # spoken language (see oma_telefon/messages.py)
+    "language": "de",  # spoken language (see voicephone/messages.py)
     "fritzbox": {"host": "192.168.178.1", "callmonitor_port": 1012},
     "sip": {"ctrl_host": "127.0.0.1", "ctrl_port": 4444},
     "tts": {

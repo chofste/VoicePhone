@@ -8,8 +8,8 @@ import logging
 
 import pytest
 
-from oma_telefon.config import Config, DEFAULTS, _deep_merge
-from oma_telefon import app as appmod
+from voicephone.config import Config, DEFAULTS, _deep_merge
+from voicephone import app as appmod
 
 logging.disable(logging.CRITICAL)
 

@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "oma-telefon"
+name = "voicephone"
 version = "0.1.0"
 description = "Voice-controlled phone for blind and visually impaired users (Raspberry Pi + FRITZ!Box)"
 readme = "README.md"
@@ -20,10 +20,10 @@ gpio = ["gpiozero>=2.0", "lgpio>=0.2"]
 dev = ["pytest>=7.0"]
 
 [project.scripts]
-oma-telefon = "oma_telefon.app:main"
+voicephone = "voicephone.app:main"
 
 [tool.setuptools.packages.find]
-include = ["oma_telefon*"]
+include = ["voicephone*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

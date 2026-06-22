@@ -1,11 +1,11 @@
 """Pure-logic unit tests (no hardware, no optional deps needed except PyYAML)."""
 
-from oma_telefon.callmonitor import parse_line
-from oma_telefon.contacts import normalise_number
-from oma_telefon.stt import interpret
-from oma_telefon.sip import _netstring_encode, _NetstringReader
-from oma_telefon.app import to_dialable, speak_number
-from oma_telefon.messages import Messages
+from voicephone.callmonitor import parse_line
+from voicephone.contacts import normalise_number
+from voicephone.stt import interpret
+from voicephone.sip import _netstring_encode, _NetstringReader
+from voicephone.app import to_dialable, speak_number
+from voicephone.messages import Messages
 
 
 def test_callmonitor_ring():

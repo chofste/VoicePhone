@@ -13,7 +13,7 @@ Pi + FRITZ!Box. It announces who is calling and is operated entirely by voice
 
 ## Current status (done & tested)
 
-- Full call **state machine** (`oma_telefon/app.py`): announce caller → listen →
+- Full call **state machine** (`voicephone/app.py`): announce caller → listen →
   answer / decline / voicemail; outbound "call <name>"; button-while-ringing = answer.
 - **FRITZ!Box call monitor** client (`callmonitor.py`), **baresip** SIP control
   over ctrl_tcp netstrings (`sip.py`), **Piper** TTS with espeak fallback
@@ -46,11 +46,11 @@ Work top-down; each is independently shippable. Commit per task with a clear mes
    `config.language`. Add an English keyword set. Add tests for both languages.
 2. **GitHub Actions CI.** `.github/workflows/ci.yml` running `pytest` on
    Python 3.10–3.12. Add a status badge to the README.
-3. **Remote contact editor (web).** A tiny Flask app (`oma_telefon/web.py`) bound
+3. **Remote contact editor (web).** A tiny Flask app (`voicephone/web.py`) bound
    to `127.0.0.1` (meant to sit behind the existing nginx + basic-auth) to
    view/add/edit/delete entries in `contacts.yaml`. Big-font, accessible HTML.
    Tests for the read/write/validate logic. Document it; make it opt-in.
-4. **`oma-telefon doctor` command.** Validate config, check the Vosk model path,
+4. **`voicephone doctor` command.** Validate config, check the Vosk model path,
    Piper binary/voice, baresip reachability, FRITZ!Box reachability, audio
    devices; print a clear pass/fail report. Wire as a CLI subcommand.
 5. **Fuzzy/phonetic name matching.** Improve `contacts.number_for_name` for
@@ -79,7 +79,7 @@ note any code that will need such verification.
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q          # must stay green
-python -m oma_telefon.app   # must still start in mock mode (Ctrl-D / 'q' to exit)
+python -m voicephone.app   # must still start in mock mode (Ctrl-D / 'q' to exit)
 ```
 
 When in doubt, prefer a smaller, well-tested change over a large risky one.

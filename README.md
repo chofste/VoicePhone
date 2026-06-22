@@ -1,4 +1,4 @@
-# Oma-Telefon 🟢📞
+# VoicePhone 🟢📞
 
 **A voice-controlled phone for blind and visually impaired people**, built on a
 Raspberry Pi and a **FRITZ!Box** router. Incoming calls are announced out loud
@@ -47,7 +47,7 @@ actual **call audio**.
 ## Quick install (one command on the Pi)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/chofste/oma-telefon/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/chofste/voicephone/main/install.sh | bash
 ```
 
 The installer asks for your FRITZ!Box IP, the SIP login, and the language, then
@@ -118,7 +118,7 @@ Every module has a mock / dry-run mode, so you can run the whole app on a laptop
 
 ```bash
 pip install -e ".[dev]"
-python -m oma_telefon.app      # dev console:
+python -m voicephone.app      # dev console:
 #   ENTER            → simulate the button (start an outbound call)
 #   ring 0301234567  → simulate an incoming call
 #   q                → quit
