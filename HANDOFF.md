@@ -44,8 +44,8 @@ Work top-down; each is independently shippable. Commit per task with a clear mes
 1. **Per-language command keywords.** Move the German keyword sets in `stt.py`
    into a language-keyed structure (mirroring `messages.py`) and select by
    `config.language`. Add an English keyword set. Add tests for both languages.
-2. **GitHub Actions CI.** `.github/workflows/ci.yml` running `pytest` on
-   Python 3.10–3.12. Add a status badge to the README.
+2. ~~**GitHub Actions CI.** `.github/workflows/ci.yml` running `pytest` on
+   Python 3.10–3.12. Add a status badge to the README.~~ ✅ **DONE** (badge in README).
 3. **Remote contact editor (web).** A tiny Flask app (`voicephone/web.py`) bound
    to `127.0.0.1` (meant to sit behind the existing nginx + basic-auth) to
    view/add/edit/delete entries in `contacts.yaml`. Big-font, accessible HTML.

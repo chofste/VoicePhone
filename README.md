@@ -1,5 +1,7 @@
 # VoicePhone 🟢📞
 
+[![CI](https://github.com/chofste/VoicePhone/actions/workflows/ci.yml/badge.svg)](https://github.com/chofste/VoicePhone/actions/workflows/ci.yml)
+
 **A voice-controlled phone for blind and visually impaired people**, built on a
 Raspberry Pi and a **FRITZ!Box** router. Incoming calls are announced out loud
 ("Call from Anna"), and the user can **answer, decline, or send to voicemail by
