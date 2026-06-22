@@ -1,0 +1,18 @@
+[Unit]
+Description=Oma-Telefon (voice-controlled phone)
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/oma-telefon
+# baresip must be running too; start it as its own service or via a daemon.
+ExecStart=/home/pi/oma-telefon/.venv/bin/python -m oma_telefon.app
+Restart=on-failure
+RestartSec=5
+# Audio access for the service user
+SupplementaryGroups=audio gpio
+
+[Install]
+WantedBy=multi-user.target

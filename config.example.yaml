@@ -1,0 +1,49 @@
+# Copy to config.yaml and adjust to your home.
+
+# Spoken language for the phone's voice prompts: "de" or "en".
+# Note: the speech-recognition (Vosk) model and the command keywords must match.
+language: "de"
+
+fritzbox:
+  host: "192.168.178.1"        # FRITZ!Box IP
+  callmonitor_port: 1012       # enable once by dialing #96*5* on a phone
+
+sip:
+  # baresip is controlled over its ctrl_tcp module (JSON / netstring).
+  ctrl_host: "127.0.0.1"
+  ctrl_port: 4444
+  # The SIP account is configured in baresip's own config (~/.baresip/accounts),
+  # using the IP-phone credentials you created in the FRITZ!Box.
+
+tts:
+  engine: "piper"              # "piper" (best) or "espeak" (fallback)
+  piper_binary: "piper"
+  piper_model: "/home/pi/models/de_DE-thorsten-medium.onnx"
+  espeak_voice: "de"
+
+stt:
+  vosk_model: "/home/pi/models/vosk-model-small-de-0.15"
+  input_device: null           # null = system default; or an index/name
+  sample_rate: 16000
+
+wakeword:
+  enabled: true
+  phrase: "hey telefon"        # informational; real model set in wakeword.py
+  model_path: null             # path to an openWakeWord .onnx/.tflite model
+
+button:
+  enabled: true
+  gpio_pin: 17                 # BCM pin of the big tactile button
+  pull_up: true
+
+audio:
+  output_device: null          # null = system default
+  ring_announce_repeats: 2     # how often to repeat "Anruf von X"
+  listen_timeout_s: 12         # how long to wait for her answer while ringing
+
+dialing:
+  country_prefix: "+49"        # used to normalise numbers for contact lookup
+  national_prefix: "0"
+
+logging:
+  level: "INFO"

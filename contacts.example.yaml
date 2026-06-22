@@ -1,0 +1,16 @@
+# Copy to contacts.yaml. Numbers may be in any common format –
+# they are normalised before matching (spaces, /, -, +49, leading 0 …).
+
+contacts:
+  - name: "Anna"
+    numbers:
+      - "+49 151 12345678"
+      - "030 1234567"
+
+  - name: "Doktor Müller"
+    numbers:
+      - "030 7654321"
+
+  - name: "Sohn Thomas"
+    numbers:
+      - "0171 9998887"

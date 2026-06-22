@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Local config & private data (NEVER commit real contacts / credentials)
+config.yaml
+contacts.yaml
+*.log
+
+# Models (downloaded by install.sh, too big for git)
+models/
+*.onnx
+*.onnx.json

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oma-telefon"
+version = "0.1.0"
+description = "Voice-controlled phone for blind and visually impaired users (Raspberry Pi + FRITZ!Box)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "chofste and contributors" }]
+keywords = ["accessibility", "telephony", "fritzbox", "raspberry-pi", "voice", "blind", "sip"]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+# Installed on the Pi by install.sh; optional so the test suite runs anywhere.
+voice = ["vosk>=0.3.45", "sounddevice>=0.4.6", "openwakeword>=0.6.0"]
+gpio = ["gpiozero>=2.0", "lgpio>=0.2"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+oma-telefon = "oma_telefon.app:main"
+
+[tool.setuptools.packages.find]
+include = ["oma_telefon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

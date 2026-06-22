@@ -1,0 +1,16 @@
+# Core
+PyYAML>=6.0
+
+# Speech-to-text (offline, German). Needs a downloaded Vosk model.
+vosk>=0.3.45
+sounddevice>=0.4.6
+
+# Wake word (offline). openWakeWord is free + local.
+# openwakeword>=0.6.0          # uncomment once a wake-word model is chosen
+
+# GPIO button (only on the Pi). Safe to skip on a dev machine.
+# gpiozero>=2.0
+# lgpio>=0.2
+
+# Piper TTS is used as a CLI binary (installed by scripts/setup_pi.sh),
+# not as a Python package, so it is not listed here.
